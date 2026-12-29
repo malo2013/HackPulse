@@ -1,0 +1,42 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body{
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+    overflow-x: hidden;
+}
+
+body::before,
+body::after{
+    content: "";
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.25;
+    z-index: -1;
+}
+
+body::before{
+    background: #087e91;
+    top: 10%;
+    left: 10%;
+}
+
+body::after{
+    background: #3454a4;
+    bottom: 5px;
+    right: 10%;
+}
+main{
+    width: 90%;
+    max-width: 1340%;
+    margin: 50px auto;
+}
