@@ -39,6 +39,12 @@ main{
     width: 90%;
     max-width: 1340%;
     margin: 50px auto;
+     max-width: 1200px;
+    margin: 0 auto;
+   padding: 40px 20px;
+   display: grid;
+   grid-template-columns: repeat(3, 1fr);
+   gap: 25px;
 }
 
 nav{
@@ -199,4 +205,34 @@ nav{
 }
 .navbar a:hover {
     color: #5ce1e6;
+}
+ 
+#Home{
+    grid-column: 1 /-1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    backdrop-filter: none;
+}
+
+.glass.section{
+    background: rgba(245, 215, 110, 0.05);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(245, 215, 110, 0.12);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.glass.section:hover{
+    transform: translateY(-5px);
+    border-color: rgba(92, 225, 230, 0.4);
 }
