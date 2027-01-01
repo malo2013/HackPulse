@@ -53,7 +53,8 @@
     <label>Duration in Days (ex: 10)</label>
     <input type="number" id="goal-days" value="10" min="1">
     <label>current hours coded(manual test)</label>
-    <input type="number" id="current hours" value="4.5" step="0.1" min="0"></input>
+   <input type="number" id="current-hours" value="4.5" step="0.1" min="0">
+
     <button id="save-goal">Update Watch & Calculate</button>
 </section>
 <section id="Compensator" class="glass section ">
@@ -67,13 +68,13 @@
 <section id="Settings" class="glass section">
     <h2>Hackatime API Settings</h2>
     <label>Hackatime API Key</label>
-    <input type="password" id="api-key placeholder="Paste your Hackatime API key">
+    <input type="password" id="api-key" placeholder="Paste your Hackatime API key">
     <button id="sync-hackatime">sync Hackatime Hours</button>
     <p  id="api-status">Not connected (using manual hours)</p>
 </section>
 
 
  </main>
- <script src="script.js"></script>
+ <script src="main.js"></script>
 </body>
 </html>
