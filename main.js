@@ -18,6 +18,9 @@ function updateDashboard() {
     const targetHours = parseFloat(goalHoursInput.value) || 15;
     const totalDays = parseFloat(goalDaysInput.value) || 10;
     const codedHours = parseFloat(currentHoursInput.value) || 0;
+    localStorage.setItem("hp_goal_hours", targetHours);
+    localStorage.setItem("hp_goal_days", totalDays);
+    localStorage.setItem("hp_coded_hours", codedHours);
 
     
     const percent = Math.min((codedHours / targetHours) * 100, 100);
@@ -45,7 +48,7 @@ function updateDashboard() {
     dailyTargetText.textContent = `Base pace: ${Math.round(normalDailyHours * 60)} min / day`;
 
     if (remainingHours === 0) {
-        compensatorResult.textContent = " Goal reached! Ready to ship on Phantom!";
+        compensatorResult.textContent = " Goal reached! Ready to ship on Hackclub!";
     } else if (diffMinutes > 0) {
         compensatorResult.textContent = ` Behind pace: add +${diffMinutes} min/day to catch up!`;
     } else {
@@ -67,6 +70,7 @@ const apiStatus = document.getElementById("api-status");
 
 syncBtn.addEventListener("click", async () => {
     const apiKey = apiKeyInput.value.trim();
+    localStorage.setItem("hp_api_key", apiKey);
     if (!apiKey) {
         apiStatus.textContent = " Please enter your Hackatime API key.";
         return;
@@ -91,7 +95,24 @@ const response = await fetch(targetUrl);
     } catch (error) {
         apiStatus.textContent = " Could not reach Hackatime API directly (CORS) — use manual input for now.";
     }
+    navStatus.innerHTML = 'Hackatime Connected <i class="fa-solid fa-circle-check"></i>';
+navStatus.style.color = "#5ce1e6";
 });
+const navStatus = document.getElementById("nav-status");
+
+
+if (localStorage.getItem("hp_goal_hours")) {
+    goalHoursInput.value = localStorage.getItem("hp_goal_hours");
+}
+if (localStorage.getItem("hp_goal_days")) {
+    goalDaysInput.value = localStorage.getItem("hp_goal_days");
+}
+if (localStorage.getItem("hp_coded_hours")) {
+    currentHoursInput.value = localStorage.getItem("hp_coded_hours");
+}
+if (localStorage.getItem("hp_api_key")) {
+    apiKeyInput.value = localStorage.getItem("hp_api_key");
+}
 
 
 saveGoalBtn.addEventListener("click", updateDashboard);

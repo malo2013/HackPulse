@@ -236,3 +236,63 @@ nav{
     transform: translateY(-5px);
     border-color: rgba(92, 225, 230, 0.4);
 }
+
+.glass.section h2{
+    font-size: 0.9rem;
+    color: #b0b8c4;
+}
+
+.glass.section input{
+    width: 100%;
+    padding: 10px 14px;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color  0.3s ease, box-shadow 0.3s ease ;
+
+}
+
+.glass.section input:focus{
+    border-color: #5ce1e6;
+    box-shadow: 0 0 10px rgba(92, 225, 230, 0.3);
+}
+
+.glass.section button{
+    margin-top: 10px;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #5ce1e6, #38b6ff);
+    color: #0b0f19;
+    font-weight: bold;
+    font-size: 0.95rem;
+    cursor: pointer;
+     transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass.section button:hover{
+    transform: scale(1.02);
+    box-shadow: 0 0 18px rgba(92, 225, 230, 0.6);
+
+}
+
+#compensator-result{
+    margin-top: auto;
+    padding: 12px;
+    background: rgba(255, 215, 0, 0.08);
+    border-left: 3px solid #ffd700;
+    border-radius: 8px;
+    font-weight: 600;
+    color: #ffe875;
+}
+html{
+    scroll-behavior: smooth;
+}
+@media (max-width: 900px) {
+    main{
+        grid-template-columns: 1fr;
+    }
+}
